@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Un fetch</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            :root {
+                --texto: #000;
+                --fondo: #eee;
+                --blanco: #fff;
+                --font: "Playfair Display", serif;
+                --otrafont: "Figtree", sans-serif;
+            }
+
+            body {
+                font-family: var(--otrafont);
+                background: var(--fondo);
+            }
+
+            #escondido {
+                display: none;
+            }
+
+            div.contenedor {
+                width: calc(100% - 2%);
+                max-width: 800px;
+                margin: 2% auto;
+                padding: 1%;
+                background: white;
+                box-shadow: 0 0 3px rgba(200, 200, 200, 0.5);
+                border-radius: 4px;
+            }
+
+            h1 {
+                font-family: var(--otrafont);
+                text-align: center;
+                font-size: calc(1rem + 2vw + 2vh);
+                line-height: 2vw;
+            }
+
+            ol {
+                list-style-position: inside;
+                list-style: none;
+                width: 100%;
+                margin: 1rem 0;
+                border-top: 1px solid silver;
+            }
+
+            ol li {
+                border-bottom: 1px solid silver;
+                padding: 0.5rem 0;
+            }
+            ol li:last-child {
+                border-bottom: 3px solid silver;
+            }
+            ol li a {
+                text-decoration: none;
+                color: var(--texto);
+                transition: all ease 0.5s;
+            }
+
+            ol li a:hover {
+                letter-spacing: 0.1rem;
+                transition: all ease 0.5s;
+            }
+
+            ol li a:nth-child(1) {
+                display: inline-block;
+                width: 50%;
+            }
+
+            ol li a [target="_blank"] {
+                margin-left: 1rem;
+            }
+            ol li svg,
+            ul li svg {
+                margin: 0.5 rem 0;
+            }
+            ol li a,
+            ul li a {
+                margin-right: 1rem;
+                text-decoration: none;
+                color: var(--destaque);
+            }
+            figure {
+                width: 80%;
+                margin: 10% auto;
+            }
+
+            figure svg use[href="#bien"] {
+                animation: nombre 2s infinite alternate;
+            }
+
+            figure svg use[href="#mal"] {
+                animation: nombre 4s infinite alternate;
+            }
+
+            @keyframes nombre {
+                0% {
+                    fill: #00a;
+                    transform: rotate(359deg);
+                    transform-origin: center;
+                }
+                100% {
+                    fill: #a00;
+                    transform-origin: center;
+                }
+            }
+            #first {
+                display: block;
+            }
+
+            #second {
+                display: none;
+            }
+
+            @media screen and (min-width: 600px) {
+                #first {
+                    display: none;
+                }
+
+                #second {
+                    display: block;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <svg xmlns="http://www.w3.org/2000/svg" id="escondido">
+            <symbol id="bien" width="16" height="16" viewBox="0 0 16 16">
+                <path
+                    d="M8.864.046C7.908-.193 7.02.53 6.956 1.466c-.072 1.051-.23 2.016-.428 2.59-.125.36-.479 1.013-1.04 1.639-.557.623-1.282 1.178-2.131 1.41C2.685 7.288 2 7.87 2 8.72v4.001c0 .845.682 1.464 1.448 1.545 1.07.114 1.564.415 2.068.723l.048.03c.272.165.578.348.97.484.397.136.861.217 1.466.217h3.5c.937 0 1.599-.477 1.934-1.064a1.86 1.86 0 0 0 .254-.912c0-.152-.023-.312-.077-.464.201-.263.38-.578.488-.901.11-.33.172-.762.004-1.149.069-.13.12-.269.159-.403.077-.27.113-.568.113-.857 0-.288-.036-.585-.113-.856a2 2 0 0 0-.138-.362 1.9 1.9 0 0 0 .234-1.734c-.206-.592-.682-1.1-1.2-1.272-.847-.282-1.803-.276-2.516-.211a10 10 0 0 0-.443.05 9.4 9.4 0 0 0-.062-4.509A1.38 1.38 0 0 0 9.125.111zM11.5 14.721H8c-.51 0-.863-.069-1.14-.164-.281-.097-.506-.228-.776-.393l-.04-.024c-.555-.339-1.198-.731-2.49-.868-.333-.036-.554-.29-.554-.55V8.72c0-.254.226-.543.62-.65 1.095-.3 1.977-.996 2.614-1.708.635-.71 1.064-1.475 1.238-1.978.243-.7.407-1.768.482-2.85.025-.362.36-.594.667-.518l.262.066c.16.04.258.143.288.255a8.34 8.34 0 0 1-.145 4.725.5.5 0 0 0 .595.644l.003-.001.014-.003.058-.014a9 9 0 0 1 1.036-.157c.663-.06 1.457-.054 2.11.164.175.058.45.3.57.65.107.308.087.67-.266 1.022l-.353.353.353.354c.043.043.105.141.154.315.048.167.075.37.075.581 0 .212-.027.414-.075.582-.05.174-.111.272-.154.315l-.353.353.353.354c.047.047.109.177.005.488a2.2 2.2 0 0 1-.505.805l-.353.353.353.354c.006.005.041.05.041.17a.9.9 0 0 1-.121.416c-.165.288-.503.56-1.066.56z"
+                />
+            </symbol>
+            <symbol id="mal" width="16" height="16" viewBox="0 0 16 16">
+                <path
+                    d="M8.864 15.674c-.956.24-1.843-.484-1.908-1.42-.072-1.05-.23-2.015-.428-2.59-.125-.36-.479-1.012-1.04-1.638-.557-.624-1.282-1.179-2.131-1.41C2.685 8.432 2 7.85 2 7v-4c0-.845.682-1.464 1.448-1.546 1.07-.113 1.564-.415 2.068-.723l.048-.029c.272-.166.578-.349.97-.484C6.931.08 7.395 0 8 0h3.5c.937 0 1.599.478 1.934 1.064.164.287.254.607.254.913 0 .152-.023.312-.077.464.201.262.38.577.488.9.11.33.172.762.004 1.15.069.13.12.268.159.403.077.27.113.567.113.856s-.036.586-.113.856c-.035.12-.08.244-.138.363.394.571.418 1.2.234 1.733-.206.592-.682 1.1-1.2 1.272-.847.283-1.803.276-2.516.211a10 10 0 0 1-.443-.05 9.4 9.4 0 0 1-.062 4.51c-.138.508-.55.848-1.012.964zM11.5 1H8c-.51 0-.863.068-1.14.163-.281.097-.506.229-.776.393l-.04.025c-.555.338-1.198.73-2.49.868-.333.035-.554.29-.554.55V7c0 .255.226.543.62.65 1.095.3 1.977.997 2.614 1.709.635.71 1.064 1.475 1.238 1.977.243.7.407 1.768.482 2.85.025.362.36.595.667.518l.262-.065c.16-.04.258-.144.288-.255a8.34 8.34 0 0 0-.145-4.726.5.5 0 0 1 .595-.643h.003l.014.004.058.013a9 9 0 0 0 1.036.157c.663.061 1.457.054 2.11-.164.175-.058.45-.3.57-.65.107-.308.087-.67-.266-1.021l-.353-.354.353-.354c.043-.042.105-.14.154-.315.048-.167.075-.37.075-.58 0-.21-.027-.415-.075-.582-.05-.174-.111-.272-.154-.315l-.353-.353.353-.354c.047-.047.109-.176.005-.488a2.2 2.2 0 0 0-.505-.804l-.353-.354.353-.354c.006-.005.041-.05.041-.17a.9.9 0 0 0-.121-.415C12.4 1.272 12.063 1 11.5 1"
+                />
+            </symbol>
+        </svg>
+
+        <div class="contenedor">
+            <h1>Hola mundo</h1>
+            <ol id="estudiantes"></ol>
+            <figure id="first">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 50">
+                    <use href="#bien" />
+                    <use href="#mal" y="25" />
+                </svg>
+            </figure>
+            <figure id="second">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 25">
+                    <use href="#bien" />
+                    <use href="#mal" x="25" />
+                </svg>
+            </figure>
+        </div>
+
+        <script>
+            fetch("https://raw.githubusercontent.com/profesorfaco/opr/refs/heads/main/clase-07/registros.json")
+                .then((respuesta) => {
+                    if (!respuesta.ok) {
+                        throw new Error("Error HTTP: " + respuesta.status);
+                    }
+                    return respuesta.json();
+                })
+                .then((datos) => {
+                    var trabajo = datos;
+                    console.log("Datos recibidos:", trabajo);
+                    const donde = document.getElementById("estudiantes");
+
+                    trabajo.forEach((x) => {
+                        var cuantos = [];
+                        if (x.uno != "") {
+                            cuantos.push(x.uno);
+                        }
+                        if (x.dos != "") {
+                            cuantos.push(x.dos);
+                        }
+                        if (x.tres != "") {
+                            cuantos.push(x.tres);
+                        }
+                        if (x.cuatro != "") {
+                            cuantos.push(x.cuatro);
+                        }
+                        if (x.seis != "") {
+                            cuantos.push(x.seis);
+                        }
+                        if (x.siete != "") {
+                            cuantos.push(x.siete);
+                        }
+
+                        donde.innerHTML += `<li><a href="${x.cuenta}">${x.nombre}</a> ${pelotitas(cuantos)}</li>`;
+                    });
+
+                    function pelotitas(n) {
+                        var armado = "";
+                        n.forEach((e) => {
+                            if (e[1]) {
+                                armado += `<a href="${e[0]}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><use href="#bien" fill="#2d6a2d"/></svg></a>`;
+                            } else {
+                                armado += `<a href="${e[0]}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><use href="#mal" fill="#a00"/></svg></a>`;
+                            }
+                        });
+                        return armado;
+                    }
+                })
+                .catch((error) => {
+                    console.error("Algo salió mal:", error);
+                });
+        </script>
+    </body>
+</html>
